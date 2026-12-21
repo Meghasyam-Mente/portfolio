@@ -1,0 +1,28 @@
+# Portfolio
+
+Interactive portfolio built with React, TypeScript, HTML, CSS, JavaScript, and Bootstrap (via Vite).
+Features: light/dark theme, rotating role headline, filterable project cards with expandable details,
+searchable skills, experience timeline.
+
+## Run it
+
+1. Install Node.js (LTS) from https://nodejs.org. Check with `node --version`.
+2. In this folder: `npm install`
+3. `npm run dev`, then open the address it prints (usually http://localhost:5173).
+4. Edit `src/data.ts` to change any text. The page updates as you save.
+
+## Make it yours
+
+- In `src/data.ts`, add your GitHub link in `profile.github`.
+- When a project is finished, set its `status` to `"Complete"` and add `github` (and `demo`) links.
+- Never mark a project Complete until it is built and the code is public.
+
+## Publish it (free)
+
+Option A, Vercel: push to GitHub, sign in at vercel.com with GitHub, import the repo, accept the defaults.
+Option B, GitHub Pages: `npm run build`, then publish the `dist/` folder (for example with the `gh-pages` package).
+
+## Try next
+
+Add a dark-mode-aware chart of your model results, a downloadable resume button (put the PDF in `public/`),
+and a page for each project written in TypeScript with React Router.
