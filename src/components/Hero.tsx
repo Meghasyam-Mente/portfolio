@@ -28,6 +28,7 @@ export default function Hero() {
   return (
     <section id="top" className="hero">
       <div className="blob b1" /><div className="blob b2" />
+      {[1, 2, 3, 4, 5, 6].map(n => <span key={n} className={`pball pb${n}`} aria-hidden="true" />)}
       <div className="container">
         <div className="hero-grid">
           <div>
@@ -40,7 +41,7 @@ export default function Hero() {
               <a className="btn-ghost" href="#contact">Get in touch</a>
             </div>
           </div>
-          <div className="avatar-stage" role="img" aria-label="Animated 3D character waving next to a bar chart">
+          <div className="avatar-stage" role="img" aria-label="Animated 3D cartoon character waving while pickleballs bounce">
             {webgl ? <Suspense fallback={<Placeholder />}><Avatar3D /></Suspense> : <Placeholder />}
           </div>
         </div>
