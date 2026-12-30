@@ -1,18 +1,81 @@
-// All site content lives here. Edit this file; the components never need to change.
+// All site content lives in this file. Edit the text here; the components never need to change.
 export type Status = "Complete" | "In progress" | "Planned";
 export type Project = {
   title: string; summary: string; details: string[]; tags: string[];
-  status: Status; github?: string; demo?: string; // add links when ready; empty hides the button
+  status: Status; github?: string; demo?: string; // a missing link hides its button
 };
+export type Entry = {
+  id: string; kind: "work" | "education"; badge: string;
+  org: string; title: string; dates: string; points: string[]; tags: string[];
+};
+export type Hobby = { name: string; note: string };
 
 export const profile = {
   name: "Meghasyam Mente",
-  roles: ["Data Analyst", "Machine Learning Practitioner", "Software Engineer"],
-  tagline: "6+ years working with Oracle SQL, Python, and production data on Medicaid financial systems. Now building AI and analytics projects.",
+  headline: "Data & AI Analyst",
+  intro: "6+ years working with Oracle SQL, Python, and production data on Medicaid financial systems. I build machine learning models, dashboards, and retrieval systems that turn data into answers.",
   email: "meghasyam2611@gmail.com",
   linkedin: "https://www.linkedin.com/in/meghasyam-mente-42173b12a",
   github: "https://github.com/Meghasyam-Mente",
 };
+
+// DRAFT: rewrite these in your own voice. Keep every sentence true.
+export const why = {
+  paragraphs: [
+    "My career has been in software engineering, most recently supporting Medicaid financial systems at Gainwell, where I resolve data mismatches and batch failures in production. That work made me curious about the questions the data itself can answer.",
+    "So I started building projects to find out: a heart disease risk model, a Power BI dashboard, and a retrieval system that I evaluated question by question. Each one is on GitHub with its results, including where it did not work well.",
+    "I want to move into a role where I analyze data and build AI-assisted tools full time, and I am working through the skills that requires.",
+  ],
+  learning: [
+    "Tableau dashboards that refresh automatically",
+    "Fine-tuning language models with LoRA",
+    "Hybrid retrieval for RAG systems",
+  ],
+};
+
+// Add 3 to 5 real interests. The Interests section stays hidden while this list is empty.
+export const hobbies: Hobby[] = [];
+
+export const timeline: Entry[] = [
+  { id: "gainwell", kind: "work", badge: "G", org: "Gainwell Technologies", title: "Professional Application Designer", dates: "Jan 2024 – Present",
+    points: [
+      "Support mission-critical Medicaid financial subsystems in production, including on-call response to batch failures, data mismatches, and processing delays.",
+      "Lead Change Orders from requirements to production release: gather requirements from business users, write technical specifications, and develop and test C programs and Oracle SQL across DEV, QA, UAT, and PROD.",
+      "Validated and monitored batch jobs with IBM Work Scheduler during a Unix-to-Linux migration, fixing performance gaps and platform-specific defects.",
+      "Use GitHub Copilot Agent Mode and other AI-assisted tools to implement code changes, run builds, and execute tests.",
+      "Manage code and hotfixes with Git on Azure DevOps and run Coverity static analysis before release.",
+    ],
+    tags: ["Oracle SQL", "C", "Unix/Linux", "IBM Work Scheduler", "Git", "Azure DevOps"] },
+  { id: "vt-ra", kind: "work", badge: "VT", org: "Virginia Tech, VT MEMS Lab", title: "Graduate Research Assistant", dates: "May 2022 – Aug 2022",
+    points: [
+      "Built a Django web application to analyze experimental CSV data.",
+      "Wrote Python for data extraction, visualization, and graph-based analytics.",
+      "Developed circuit designs in KiCad for hardware-software integration.",
+    ],
+    tags: ["Python", "Django", "Data Visualization", "KiCad"] },
+  { id: "vt-edu", kind: "education", badge: "VT", org: "Virginia Tech", title: "Master of Engineering, Computer Engineering", dates: "Blacksburg, VA",
+    points: ["Coursework: Machine Learning, Data Science, Cybersecurity, IoT, VLSI, Analog IC Design."],
+    tags: ["Machine Learning", "Data Science"] },
+  { id: "venture", kind: "work", badge: "VN", org: "Venture Needs Soft-Tech Pvt. Ltd.", title: "Software Engineer", dates: "Oct 2019 – Jul 2021",
+    points: [
+      "Designed and optimized complex Oracle SQL and PL/SQL queries.",
+      "Automated batch jobs and backend processing pipelines.",
+      "Developed and tested C and Unix/Linux programs for telecom and embedded platforms in Agile teams.",
+      "Built TR-069 features including Smart eMMC health monitoring, and fixed DVB audio defects in production firmware.",
+    ],
+    tags: ["Oracle SQL", "PL/SQL", "C", "Agile"] },
+  { id: "lt", kind: "work", badge: "L&T", org: "L&T Technology Services", title: "Embedded Engineer", dates: "Nov 2018 – Sep 2019",
+    points: [
+      "Developed middleware and core platform components for Project Vantage.",
+      "Automated CI pipelines with build and deployment scripts.",
+      "Contributed to Android telephony through Android RIL (C/C++).",
+      "Built AR/VR proof-of-concept apps with Unity and Microsoft HoloLens.",
+    ],
+    tags: ["C/C++", "CI", "Android"] },
+  { id: "lpu", kind: "education", badge: "LPU", org: "Lovely Professional University", title: "Bachelor of Technology, ECE", dates: "Punjab, India",
+    points: ["Projects: FPGA-based Healthcare Monitoring System; Home Automation using Microcontrollers (I2C, SPI, CAN)."],
+    tags: ["FPGA", "Microcontrollers"] },
+];
 
 export const projects: Project[] = [
   { title: "Heart Disease Risk Classification", status: "Complete",
@@ -37,10 +100,6 @@ export const projects: Project[] = [
     summary: "Specialize a pretrained language model for text classification by training a small set of added parameters.",
     details: ["Hugging Face and PEFT, with before/after evaluation on held-out data."],
     tags: ["Python", "LLM", "Machine Learning"] },
-  { title: "This Portfolio Website", status: "In progress",
-    summary: "Responsive, interactive portfolio built with React, TypeScript, HTML, CSS, JavaScript, and Bootstrap.",
-    details: ["Light/dark theme, filterable projects, searchable skills."],
-    tags: ["React", "TypeScript", "Web"] },
 ];
 
 export const skills: Record<string, string[]> = {
@@ -48,18 +107,4 @@ export const skills: Record<string, string[]> = {
   "Machine Learning & AI": ["scikit-learn", "Model evaluation", "Hugging Face", "PEFT/LoRA", "PyTorch", "RAG", "Prompt engineering"],
   "Web": ["HTML", "CSS", "Bootstrap", "JavaScript", "TypeScript", "React", "Django"],
   "Tools": ["Git", "Azure DevOps", "Jenkins", "Jira", "Agile", "IBM Work Scheduler"],
-  "Languages": ["C", "C++", "C#", "Bash"],
 };
-
-export const experience = [
-  { role: "Professional Application Designer", org: "Gainwell Technologies", dates: "Jan 2024 – Present",
-    points: ["Support Medicaid financial systems in production, including batch failures and data mismatches.",
-      "Deliver Change Orders from requirements to release, testing C and Oracle SQL across DEV, QA, UAT, and PROD.",
-      "Use GitHub Copilot Agent Mode to speed code changes, builds, and tests."] },
-  { role: "Graduate Research Assistant", org: "Virginia Tech, VT MEMS Lab", dates: "May 2022 – Aug 2022",
-    points: ["Built a Django app to analyze experimental CSV data with Python extraction and visualization."] },
-  { role: "Software Engineer", org: "Venture Needs Soft-Tech Pvt. Ltd.", dates: "Oct 2019 – Jul 2021",
-    points: ["Optimized Oracle SQL and PL/SQL queries; automated batch jobs and backend pipelines.", "Developed C and Unix/Linux programs for telecom and embedded platforms."] },
-  { role: "Embedded Engineer", org: "L&T Technology Services", dates: "Nov 2018 – Sep 2019",
-    points: ["Developed middleware and platform components; automated CI pipelines with build and deployment scripts."] },
-];

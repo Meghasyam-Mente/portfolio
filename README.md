@@ -13,6 +13,9 @@ searchable skills, experience timeline.
 
 ## Make it yours
 
+- **Interests:** open `src/data.ts`, find `hobbies`, and add 3 to 5 real ones, for example `{ name: "Hiking", note: "One sentence about it." }`. The Interests section appears automatically once the list has entries.
+- **Why data and AI:** the three paragraphs under `why` are a draft. Rewrite them in your own words and keep every sentence true.
+
 - In `src/data.ts`, add your GitHub link in `profile.github`.
 - When a project is finished, set its `status` to `"Complete"` and add `github` (and `demo`) links.
 - Never mark a project Complete until it is built and the code is public.
