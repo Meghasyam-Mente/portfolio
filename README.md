@@ -13,7 +13,7 @@ searchable skills, experience timeline.
 
 ## Make it yours
 
-- **3D character:** colors for his skin, hair, and shirt are in `src/data.ts` under `avatar`. The code is in `src/components/Avatar3D.tsx` (React Three Fiber). It loads separately from the rest of the page, falls back to your initials if the browser has no WebGL, and stops animating for visitors who prefer reduced motion.
+- **3D hero scene:** the animated bar chart and node network are in `src/components/DataScene3D.tsx` (React Three Fiber); the accent color is in `src/data.ts` under `scene`. It loads separately from the rest of the page, falls back to your initials if the browser has no WebGL, and stops animating for visitors who prefer reduced motion.
 
 - **Interests:** open `src/data.ts`, find `hobbies`, and add 3 to 5 real ones, for example `{ name: "Hiking", note: "One sentence about it." }`. The Interests section appears automatically once the list has entries.
 - **Why data and AI:** the three paragraphs under `why` are a draft. Rewrite them in your own words and keep every sentence true.
