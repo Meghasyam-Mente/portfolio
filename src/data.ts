@@ -108,3 +108,6 @@ export const skills: Record<string, string[]> = {
   "Web": ["HTML", "CSS", "Bootstrap", "JavaScript", "TypeScript", "React", "Django"],
   "Tools": ["Git", "Azure DevOps", "Jenkins", "Jira", "Agile", "IBM Work Scheduler"],
 };
+
+// Colors for the 3D character. Change them to make him look like you.
+export const avatar = { skin: "#c98f63", hair: "#1c1713", shirt: "#0f766e", accent: "#2dd4bf" };

@@ -16,8 +16,22 @@ function useTheme() {
   return { theme, toggle: () => setTheme(t => (t === "light" ? "dark" : "light")) };
 }
 
+function useReveal() {
+  useEffect(() => {
+    document.documentElement.classList.add("js");
+    const items = document.querySelectorAll(".section .container, .strip, .hero .stats");
+    items.forEach(el => el.classList.add("reveal"));
+    const io = new IntersectionObserver(
+      entries => entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }),
+      { threshold: 0.12 });
+    items.forEach(el => io.observe(el));
+    return () => io.disconnect();
+  }, []);
+}
+
 export default function App() {
   const { theme, toggle } = useTheme();
+  useReveal();
   return (
     <>
       <Nav theme={theme} toggle={toggle} showInterests={hobbies.length > 0} />
