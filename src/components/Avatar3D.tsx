@@ -1,7 +1,7 @@
 import { useMemo, useRef } from "react";
 import { Canvas, useFrame } from "@react-three/fiber";
 import * as THREE from "three";
-import { avatar } from "../data";
+import { profile, avatar } from "../data";
 
 const reduced = typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const lerp = THREE.MathUtils.lerp;

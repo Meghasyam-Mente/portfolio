@@ -120,3 +120,14 @@ export const skills: Record<string, string[]> = {
 
 // Colors for the 3D data scene in the hero.
 export const scene = { accent: "#2dd4bf" };
+
+// 3D Avatar appearance and scene colors
+export const avatar = {
+  name: profile.name,
+  headline: profile.headline,
+  image: "",
+  skin: "#c6865a",
+  shirt: "#2dd4bf",
+  hair: "#2b211b",
+  accent: "#2dd4bf",
+};
