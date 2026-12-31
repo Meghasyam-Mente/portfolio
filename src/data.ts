@@ -34,8 +34,10 @@ export const why = {
 };
 
 // Add 3 to 5 real interests. The Interests section stays hidden while this list is empty.
-export const hobbies: Hobby[] = [];
-
+export const hobbies: Hobby[] = [
+  { name: "Pickleball", note: "Fast, social, and easy to pick up. A good way to stay active." },
+  { name: "Chess", note: "A game of planning ahead and learning from every game." },
+];
 export const timeline: Entry[] = [
   { id: "gainwell", kind: "work", badge: "G", org: "Gainwell Technologies", title: "Professional Application Designer", dates: "Jan 2024 – Present",
     points: [
