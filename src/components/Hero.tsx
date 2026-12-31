@@ -12,11 +12,6 @@ function hasWebGL() {
   }
 }
 
-function Placeholder() {
-  const initials = profile.name.split(" ").map(w => w[0]).join("");
-  return <div className="avatar-fallback" aria-hidden="true">{initials}</div>;
-}
-
 export default function Hero() {
   const [webgl] = useState(hasWebGL);
   const done = projects.filter(p => p.status === "Complete").length;
@@ -40,8 +35,9 @@ export default function Hero() {
               <a className="btn-ghost" href="#contact">Get in touch</a>
             </div>
           </div>
-          <div className="avatar-stage" role="img" aria-label="Animated 3D bar chart surrounded by a network of connected nodes">
-            {webgl ? <Suspense fallback={<Placeholder />}><Scene /></Suspense> : <Placeholder />}
+          <div className="avatar-stage">
+            {webgl && <Suspense fallback={null}><div className="scene" aria-hidden="true"><Scene /></div></Suspense>}
+            <img className="portrait" src={`${import.meta.env.BASE_URL}me.png`} alt={`Illustrated portrait of ${profile.name}`} />
           </div>
         </div>
         <ul className="stats" aria-label="At a glance">

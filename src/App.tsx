@@ -8,6 +8,7 @@ import Projects from "./components/Projects";
 import Skills from "./components/Skills";
 import Interests from "./components/Interests";
 import Contact from "./components/Contact";
+import Entrance from "./components/Entrance";
 
 function useTheme() {
   const [theme, setTheme] = useState<"light" | "dark">(
@@ -34,6 +35,7 @@ export default function App() {
   useReveal();
   return (
     <>
+      <Entrance />
       <Nav theme={theme} toggle={toggle} showInterests={hobbies.length > 0} />
       <main>
         <Hero />

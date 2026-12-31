@@ -76,7 +76,7 @@ function Rig({ children }: { children: React.ReactNode }) {
     g.current.rotation.y = lerp(g.current.rotation.y, pointer.x * 0.45 + Math.sin(clock.elapsedTime * 0.35) * 0.2, 0.05);
     g.current.rotation.x = lerp(g.current.rotation.x, -pointer.y * 0.18, 0.05);
   });
-  return <group ref={g} scale={0.95}>{children}</group>;
+  return <group ref={g} position={[-1.05, -0.3, 0]} scale={0.55}>{children}</group>;
 }
 
 export default function DataScene3D() {
@@ -85,8 +85,8 @@ export default function DataScene3D() {
       <hemisphereLight args={["#ffffff", scene.accent, 0.8]} />
       <directionalLight position={[3, 4, 5]} intensity={1.2} />
       <pointLight position={[-3, 1, 3]} intensity={0.9} color={scene.accent} />
-      <mesh position={[0, 0.1, -1.8]}><circleGeometry args={[1.8, 64]} /><meshBasicMaterial color={scene.accent} transparent opacity={0.14} /></mesh>
-      <mesh position={[0, 0.1, -1.8]}><torusGeometry args={[1.8, 0.02, 12, 96]} /><meshBasicMaterial color={scene.accent} transparent opacity={0.55} /></mesh>
+      <mesh position={[0.55, 0.1, -1.8]}><circleGeometry args={[1.7, 64]} /><meshBasicMaterial color={scene.accent} transparent opacity={0.14} /></mesh>
+      <mesh position={[0.55, 0.1, -1.8]}><torusGeometry args={[1.7, 0.02, 12, 96]} /><meshBasicMaterial color={scene.accent} transparent opacity={0.55} /></mesh>
       <Rig><Chart /><Network /></Rig>
     </Canvas>
   );
